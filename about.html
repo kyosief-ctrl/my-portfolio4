@@ -127,74 +127,7 @@
         <p>&copy; 2026 Kidus Yosief. All rights reserved.</p>
     </footer>
 
-    <script>
-        const form = document.getElementById("contact-form");
-
-        const fields = [
-            {
-                input: document.getElementById("name"),
-                error: document.getElementById("name-error"),
-                message: "Please enter your name."
-            },
-            {
-                input: document.getElementById("email"),
-                error: document.getElementById("email-error"),
-                message: "Please enter a valid email address."
-            },
-            {
-                input: document.getElementById("message"),
-                error: document.getElementById("message-error"),
-                message: "Please enter a message."
-            }
-        ];
-
-        function validateField(field) {
-            const input = field.input;
-            let message = "";
-
-            if (input.validity.valueMissing) {
-                message = field.message;
-            } else if (input.validity.typeMismatch) {
-                message = field.message;
-            }
-
-            field.error.textContent = message;
-
-            if (message) {
-                input.setAttribute("aria-invalid", "true");
-            } else {
-                input.removeAttribute("aria-invalid");
-            }
-
-            return message === "";
-        }
-
-        fields.forEach(function(field) {
-            field.input.addEventListener("input", function() {
-                validateField(field);
-                document.getElementById("form-status").textContent = "";
-            });
-        });
-
-        form.addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            const results = fields.map(validateField);
-            const firstInvalid = fields.find(function(field) {
-                return !field.input.validity.valid;
-            });
-
-            if (results.includes(false)) {
-                firstInvalid.input.focus();
-                document.getElementById("form-status").textContent =
-                    "Please fix the errors before submitting.";
-                return;
-            }
-
-            document.getElementById("form-status").textContent =
-                "Your information passed validation. This demo form does not send messages yet.";
-        });
-    </script>
+   
 
 </body>
 </html>
