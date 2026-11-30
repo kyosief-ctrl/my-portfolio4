@@ -17,3 +17,42 @@ button.addEventListener('click', ()=> {
     div.style.visibility="visible";
     div.style.height="100%";
 }); 
+const form= document.querySelector("#contact-form");
+form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    console.log('Form submitted');
+    const nameError= document.querySelector("#name-error");
+    const emailError= document.querySelector("#email-error");
+    const messageError= document.querySelector("#message-error");
+    if(form.checkValidity()) {
+        console.log('Form is valid');
+    } else {
+        console.log('Form is invalid');
+        const nameInput= document.querySelector("#name");
+        const emailInput= document.querySelector("#email");
+        const messageInput= document.querySelector("#message");
+        if(!nameInput.checkValidity()) {
+            nameError.textContent = 'Please fill out the name field.';
+        }
+        if(!emailInput.checkValidity()) {
+        emailError.textContent = 'Please fill out the email field.';
+
+        }
+        if(!messageInput.checkValidity()) {
+            messageError.textContent = 'Please fill out the message field.';
+        }
+    }
+});
+const nameInput= document.querySelector("#name");
+const emailInput= document.querySelector("#email");
+const messageInput= document.querySelector("#message");
+
+nameInput.addEventListener("input", function() {
+    nameError.textContent = "";
+});
+emailInput.addEventListener("input", function() {
+    emailError.textContent = "";
+});
+messageInput.addEventListener("input", function() {
+    messageError.textContent = "";
+});
