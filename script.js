@@ -10,58 +10,89 @@
 //   Grab #count, #add, and #reset.
 //   When #add is clicked: add 1, and show the new count in #count.
 //   When #reset is clicked: set the count back to 0, and show it.
-const button= document.querySelector("#showmore"); 
-button.addEventListener('click', ()=> {
-    console.log('test');
-    const div= document.querySelector("#more");
-    div.style.visibility="visible";
-    div.style.height="100%";
-}); 
-const form= document.querySelector("#contact-form");
-form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    console.log('Form submitted');
-    const nameError= document.querySelector("#name-error");
-    const emailError= document.querySelector("#email-error");
-    const messageError= document.querySelector("#message-error");
-    if(form.checkValidity()) {
-        console.log('Form is valid');
-    } else {
-        console.log('Form is invalid');
-        const nameInput= document.querySelector("#name");
-        const emailInput= document.querySelector("#email");
-        const messageInput= document.querySelector("#message");
-        if(!nameInput.checkValidity()) {
-            nameError.textContent = 'Please fill out the name field.';
-        }
-        if(!emailInput.checkValidity()) {
-        emailError.textContent = 'Please fill out the email field.';
 
+// DOM INTERACTION
+
+const button = document.querySelector("#showmore");
+
+button.addEventListener("click", () => {
+
+    const div = document.querySelector("#more");
+
+    if (div.style.visibility === "visible") {
+        div.style.visibility = "hidden";
+        div.style.height = "0";
+    } else {
+        div.style.visibility = "visible";
+        div.style.height = "100%";
+    }
+
+});
+
+
+
+
+const form = document.querySelector("#contact-form");
+
+// Find the input fields
+const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const messageInput = document.querySelector("#message");
+
+// Find the error messages
+const nameError = document.querySelector("#name-error");
+const emailError = document.querySelector("#email-error");
+const messageError = document.querySelector("#message-error");
+
+
+
+
+form.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    
+    nameError.textContent = "";
+    emailError.textContent = "";
+    messageError.textContent = "";
+
+    
+    if (form.checkValidity()) {
+
+        console.log("Form is valid");
+
+    } else {
+
+        console.log("Form is invalid");
+
+        
+        if (!nameInput.checkValidity()) {
+            nameError.textContent = "Please fill out the name field.";
         }
-        if(!messageInput.checkValidity()) {
-            messageError.textContent = 'Please fill out the message field.';
+
+        
+        if (!emailInput.checkValidity()) {
+            emailError.textContent = "Please enter a valid email.";
+        }
+
+    
+        if (!messageInput.checkValidity()) {
+            messageError.textContent = "Please fill out the message field.";
         }
     }
-});
-const nameInput= document.querySelector("#name");
-const emailInput= document.querySelector("#email");
-const messageInput= document.querySelector("#message");
 
-nameInput.addEventListener("input", function() {
+});
+
+
+
+nameInput.addEventListener("input", () => {
     nameError.textContent = "";
 });
-emailInput.addEventListener("input", function() {
+
+emailInput.addEventListener("input", () => {
     emailError.textContent = "";
 });
-messageInput.addEventListener("input", function() {
+
+messageInput.addEventListener("input", () => {
     messageError.textContent = "";
-});
-document.querySelector("#name").addEventListener("input", function() {
-    document.querySelector("#nameError").textContent = "";
-});
-document.querySelector("#email").addEventListener("input", function() {
-    document.querySelector("#emailError").textContent = "";
-});
-document.querySelector("#message").addEventListener("input", function() {
-    document.querySelector("#messageError").textContent = "";
 });
