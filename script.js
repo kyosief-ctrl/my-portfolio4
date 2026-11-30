@@ -56,3 +56,12 @@ emailInput.addEventListener("input", function() {
 messageInput.addEventListener("input", function() {
     messageError.textContent = "";
 });
+document.querySelector("#name").addEventListener("input", function() {
+    document.querySelector("#nameError").textContent = "";
+});
+document.querySelector("#email").addEventListener("input", function() {
+    document.querySelector("#emailError").textContent = "";
+});
+document.querySelector("#message").addEventListener("input", function() {
+    document.querySelector("#messageError").textContent = "";
+});

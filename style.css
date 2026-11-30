@@ -250,4 +250,17 @@ footer {
 .error {
     color: red;
     font-size: 14px;
+}.error {
+    color: red;
+    display: block;
+    margin-bottom: 10px;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+    border: 2px solid red;
+}
+
+#success-message {
+    color: green;
 }
