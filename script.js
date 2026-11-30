@@ -14,5 +14,6 @@ const button= document.querySelector("#showmore");
 button.addEventListener('click', ()=> {
     console.log('test');
     const div= document.querySelector("#more");
-    div.style.height="100%"; 
+    div.style.visibility="visible";
+    div.style.height="100%";
 }); 
