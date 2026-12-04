@@ -96,3 +96,70 @@ emailInput.addEventListener("input", () => {
 messageInput.addEventListener("input", () => {
     messageError.textContent = "";
 });
+const form = document.querySelector("#contact-form");
+
+const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const phoneInput = document.querySelector("#phone");
+const messageInput = document.querySelector("#message");
+
+const nameError = document.querySelector("#name-error");
+const emailError = document.querySelector("#email-error");
+const phoneError = document.querySelector("#phone-error");
+const messageError = document.querySelector("#message-error");
+
+const successMessage = document.querySelector("#form-success");
+
+
+form.addEventListener("submit", (event) => {
+
+    
+    event.preventDefault();
+
+    let isValid = true;
+
+    
+    if (nameInput.value.trim() === "") {
+        nameError.textContent = "Please enter your name.";
+        isValid = false;
+    } else {
+        nameError.textContent = "";
+    }
+
+    
+    if (emailInput.value.trim() === "") {
+        emailError.textContent = "Please enter your email.";
+        isValid = false;
+    } else if (!emailInput.value.includes("@") ||
+               !emailInput.value.includes(".")) {
+        emailError.textContent = "Please enter a valid email.";
+        isValid = false;
+    } else {
+        emailError.textContent = "";
+    }
+
+    
+    if (phoneInput.value.trim() === "") {
+        phoneError.textContent = "Please enter your phone number.";
+        isValid = false;
+    } else {
+        phoneError.textContent = "";
+    }
+
+    
+    if (messageInput.value.trim() === "") {
+        messageError.textContent = "Please enter a message.";
+        isValid = false;
+    } else {
+        messageError.textContent = "";
+    }
+
+    
+    if (isValid) {
+        successMessage.textContent = "Your form passed validation!";
+        form.reset();
+    } else {
+        successMessage.textContent = "";
+    }
+
+});
