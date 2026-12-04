@@ -34,12 +34,12 @@ button.addEventListener("click", () => {
 
 const form = document.querySelector("#contact-form");
 
-// Find the input fields
+
 const nameInput = document.querySelector("#name");
 const emailInput = document.querySelector("#email");
 const messageInput = document.querySelector("#message");
 
-// Find the error messages
+
 const nameError = document.querySelector("#name-error");
 const emailError = document.querySelector("#email-error");
 const messageError = document.querySelector("#message-error");
