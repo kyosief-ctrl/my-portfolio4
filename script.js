@@ -13,6 +13,7 @@
 
 // DOM INTERACTION
 
+
 const button = document.querySelector("#showmore");
 
 button.addEventListener("click", () => {
@@ -24,7 +25,7 @@ button.addEventListener("click", () => {
         div.style.height = "0";
     } else {
         div.style.visibility = "visible";
-        div.style.height = "100%";
+        div.style.height = "auto";
     }
 
 });
@@ -32,134 +33,169 @@ button.addEventListener("click", () => {
 
 
 
+
 const form = document.querySelector("#contact-form");
 
-
-const nameInput = document.querySelector("#name");
-const emailInput = document.querySelector("#email");
-const messageInput = document.querySelector("#message");
-
-
-const nameError = document.querySelector("#name-error");
-const emailError = document.querySelector("#email-error");
-const messageError = document.querySelector("#message-error");
-
-
-
-
-form.addEventListener("submit", (event) => {
-
-    event.preventDefault();
-
-    
-    nameError.textContent = "";
-    emailError.textContent = "";
-    messageError.textContent = "";
-
-    
-    if (form.checkValidity()) {
-
-        console.log("Form is valid");
-
-    } else {
-
-        console.log("Form is invalid");
-
-        
-        if (!nameInput.checkValidity()) {
-            nameError.textContent = "Please fill out the name field.";
-        }
-
-        
-        if (!emailInput.checkValidity()) {
-            emailError.textContent = "Please enter a valid email.";
-        }
-
-    
-        if (!messageInput.checkValidity()) {
-            messageError.textContent = "Please fill out the message field.";
-        }
-    }
-
-});
-
-
-
-nameInput.addEventListener("input", () => {
-    nameError.textContent = "";
-});
-
-emailInput.addEventListener("input", () => {
-    emailError.textContent = "";
-});
-
-messageInput.addEventListener("input", () => {
-    messageError.textContent = "";
-});
-const form = document.querySelector("#contact-form");
 
 const nameInput = document.querySelector("#name");
 const emailInput = document.querySelector("#email");
 const phoneInput = document.querySelector("#phone");
 const messageInput = document.querySelector("#message");
 
+
 const nameError = document.querySelector("#name-error");
 const emailError = document.querySelector("#email-error");
 const phoneError = document.querySelector("#phone-error");
 const messageError = document.querySelector("#message-error");
 
-const successMessage = document.querySelector("#form-success");
+
+const formStatus = document.querySelector("#form-status");
 
 
-form.addEventListener("submit", (event) => {
 
-    
-    event.preventDefault();
 
-    let isValid = true;
+function validateField(input) {
 
-    
-    if (nameInput.value.trim() === "") {
-        nameError.textContent = "Please enter your name.";
-        isValid = false;
-    } else {
+    if (input === nameInput) {
+        if (input.value.trim() === "") {
+            nameError.textContent = "Please enter your name.";
+            return false;
+        }
+
         nameError.textContent = "";
     }
 
     
-    if (emailInput.value.trim() === "") {
-        emailError.textContent = "Please enter your email.";
-        isValid = false;
-    } else if (!emailInput.value.includes("@") ||
-               !emailInput.value.includes(".")) {
-        emailError.textContent = "Please enter a valid email.";
-        isValid = false;
-    } else {
+    if (input === emailInput) {
+        if (input.value.trim() === "") {
+            emailError.textContent = "Please enter your email.";
+            return false;
+        } else if (!input.validity.valid) {
+            emailError.textContent = "Please enter a valid email address.";
+            return false;
+        }
+
         emailError.textContent = "";
     }
 
     
-    if (phoneInput.value.trim() === "") {
-        phoneError.textContent = "Please enter your phone number.";
-        isValid = false;
-    } else {
+    if (input === phoneInput) {
+        if (input.value.trim() === "") {
+            phoneError.textContent = "Please enter your phone number.";
+            return false;
+        }
+
         phoneError.textContent = "";
     }
 
-    
-    if (messageInput.value.trim() === "") {
-        messageError.textContent = "Please enter a message.";
-        isValid = false;
-    } else {
+    if (input === messageInput) {
+        if (input.value.trim() === "") {
+            messageError.textContent = "Please enter your message.";
+            return false;
+        }
+
         messageError.textContent = "";
+    }
+
+    return true;
+}
+
+
+form.addEventListener("submit", (event) => {
+
+    // Stop the page from refreshing
+    event.preventDefault();
+
+    // Check all four fields
+    let isValid = true;
+
+    if (!validateField(nameInput)) {
+        isValid = false;
+    }
+
+    if (!validateField(emailInput)) {
+        isValid = false;
+    }
+
+    if (!validateField(phoneInput)) {
+        isValid = false;
+    }
+
+    if (!validateField(messageInput)) {
+        isValid = false;
     }
 
     
     if (isValid) {
-        successMessage.textContent = "Your form passed validation!";
+
+        formStatus.textContent = "Your form passed validation! Thank you.";
+
         form.reset();
+
     } else {
-        successMessage.textContent = "";
+
+        formStatus.textContent = "Please correct the errors above.";
+
     }
 
 });
+
+
+nameInput.addEventListener("input", () => {
+    validateField(nameInput);
+});
+
+emailInput.addEventListener("input", () => {
+    validateField(emailInput);
+});
+
+phoneInput.addEventListener("input", () => {
+    validateField(phoneInput);
+});
+
+messageInput.addEventListener("input", () => {
+    validateField(messageInput);
+});
+
+
+// ===================================
+// 6. BONUS: FETCH API
+// ===================================
+
+const loadButton = document.querySelector("#load-post");
+const apiResult = document.querySelector("#api-result");
+
+loadButton.addEventListener("click", () => {
+
+    apiResult.textContent = "Loading...";
+
+    fetch("https://jsonplaceholder.typicode.com/posts/1")
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("API request failed");
+            }
+
+            return response.json();
+
+        })
+
+        .then(data => {
+
+            apiResult.textContent =
+                data.title + " - " + data.body;
+
+        })
+
+        .catch(error => {
+
+            apiResult.textContent =
+                "Sorry, we could not load the information.";
+
+            console.log(error);
+
+        });
+
+});
+
