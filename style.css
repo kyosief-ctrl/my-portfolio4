@@ -26,7 +26,7 @@ header, main, footer {
   margin: 0 auto 24px;
 }
 
-/* Navigation */
+
 nav {
   padding: 16px;
   background-color: #17324D;
@@ -163,12 +163,12 @@ main section {
   background-color: #17324D;
 }
 
-/* Footer */
+
 footer {
   text-align: center;
 }
 
-/* TABLET RESPONSIVENESS */
+
 @media screen and (max-width: 768px) {
   body {
     padding: 16px;
@@ -192,7 +192,7 @@ footer {
   }
 }
 
-/* MOBILE RESPONSIVENESS */
+
 @media screen and (max-width: 480px) {
   body {
     padding: 8px;
@@ -232,7 +232,7 @@ footer {
   }
 }
 
-/* Home page button */
+
 .button-link {
   display: inline-block;
   padding: 12px 24px;
