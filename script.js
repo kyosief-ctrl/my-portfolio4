@@ -103,10 +103,10 @@ function validateField(input) {
 
 form.addEventListener("submit", (event) => {
 
-    // Stop the page from refreshing
+    
     event.preventDefault();
 
-    // Check all four fields
+    
     let isValid = true;
 
     if (!validateField(nameInput)) {
@@ -158,9 +158,6 @@ messageInput.addEventListener("input", () => {
 });
 
 
-// ===================================
-// 6. BONUS: FETCH API
-// ===================================
 
 const loadButton = document.querySelector("#load-post");
 const apiResult = document.querySelector("#api-result");
